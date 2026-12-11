@@ -11,8 +11,10 @@ base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 legacyForge {
-    // NeoForge's 1.20.1 build is the legacy 47.x line.
-    neoForgeVersion = project.minecraft_version + '-' + project.neoforge_version
+    // NeoForge 1.20.1 is distributed as the legacy 47.x line.
+    enable {
+        neoForgeVersion = project.minecraft_version + '-' + project.neoforge_version
+    }
     runs {
         client { client() }
         server { server(); programArgument '--nogui' }
